@@ -21,7 +21,6 @@ export const PERSONAL_INFO = {
   whatsappUrl: "https://wa.me/237677653097",
   ghlDirectoryUrl:
     "https://directory.gohighlevel.com/cameroon/yaound/certified-admins/bless-njoh",
-  introVideoUrl: "",
   email: "blessnde184@gmail.com",
   cvUrl: "/Njoh_Bless_CV.pdf",
   linkedin: "https://linkedin.com/in/njoh-bless-a7b31021a",
