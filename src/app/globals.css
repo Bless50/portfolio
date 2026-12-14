@@ -1,62 +1,159 @@
 @import "tailwindcss";
 
-/* ============ DESIGN TOKENS — WARM MINIMALIST LIGHT ============ */
+/* ============ DESIGN TOKENS — DARK DEFAULT & LIGHT TOGGLE ============ */
 :root {
-  --font-sans: "Geist", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --nav-h: 68px;
+  --nav-bg: rgba(10, 10, 11, 0.88);
+  --bg: #0a0a0b;
+  --card: #111112;
+  --card-2: #17171a;
+  --text: #f2f2f3;
+  --text-muted: #a1a1a6;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent: #ff5c35;
+  --accent-hover: #ff704d;
+  --accent-text: #2a0b02;
+  --accent-soft: rgba(255, 92, 53, 0.14);
+  --success: #3ecf8e;
 
-  --background: #FAFAF8;
-  --foreground: #1a1a1a;
-  --surface: #FFFFFF;
-  --border: #EAEAEA;
-  --border-hover: #D4D4D4;
-  --text-primary: #1a1a1a;
-  --text-secondary: #737373;
-  --text-tertiary: #a3a3a3;
-  --accent: #1a1a1a;
-
-  /* Subtle easings */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
 }
 
-@theme {
-  --font-sans: "Geist", var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", var(--font-geist-mono), monospace;
-  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+:root.light {
+  --nav-bg: rgba(239, 239, 240, 0.9);
+  --bg: #efeff0;
+  --card: #ffffff;
+  --card-2: #f7f7f8;
+  --text: #0d0d0e;
+  --text-muted: #65656b;
+  --border: rgba(13, 13, 14, 0.08);
+  --border-strong: rgba(13, 13, 14, 0.18);
+  --accent: #e64a22;
+  --accent-hover: #cf3d18;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(230, 74, 34, 0.1);
+  --success: #16a34a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
 }
 
 /* ============ BASE RESETS ============ */
 html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-  background-color: var(--background);
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
-  font-weight: 400;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
+  overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-/* Warm, subtle selection */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  margin: 0;
+  overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
 ::selection {
-  background: rgba(26, 26, 26, 0.08);
-  color: #1a1a1a;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============ NAVIGATION UNDERLINE ============ */
+.nav-section-link {
+  position: relative;
+}
+
+.nav-section-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-out);
+}
+
+.nav-section-link:hover::after,
+.nav-section-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ============ SIGNATURE ACCENT HAIRLINE TOP ============ */
+.accent-top-rule {
+  position: relative;
+  overflow: hidden;
+}
+
+.accent-top-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, #3b82f6 50%, var(--success) 100%);
+  opacity: 0.9;
+}
+
+/* ============ TOOLS MARQUEE ============ */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tools-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.tools-marquee:hover .tools-marquee-track {
+  animation-play-state: paused;
 }
 
 /* ============ SCROLL-ENTRY & REVEAL ANIMATIONS ============ */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -65,23 +162,18 @@ body {
 }
 
 .animate-entry {
-  animation: fadeUp 0.7s var(--ease-out) both;
+  animation: fadeUp 0.65s var(--ease-out) both;
 }
 
-.animate-entry-d1 { animation-delay: 80ms; }
-.animate-entry-d2 { animation-delay: 160ms; }
-.animate-entry-d3 { animation-delay: 240ms; }
-.animate-entry-d4 { animation-delay: 320ms; }
-.animate-entry-d5 { animation-delay: 400ms; }
-.animate-entry-d6 { animation-delay: 480ms; }
-.animate-entry-d7 { animation-delay: 560ms; }
-.animate-entry-d8 { animation-delay: 640ms; }
+.animate-entry-d1 { animation-delay: 70ms; }
+.animate-entry-d2 { animation-delay: 140ms; }
+.animate-entry-d3 { animation-delay: 210ms; }
+.animate-entry-d4 { animation-delay: 280ms; }
 
-/* Scroll-driven reveals */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -98,42 +190,37 @@ body {
   }
   .reveal-on-scroll {
     transform: none !important;
-    transition: opacity 0.25s ease !important;
+    transition: opacity 0.2s ease !important;
+  }
+  .tools-marquee-track {
+    animation: none !important;
   }
 }
 
-/* ============ BUTTON INTERACTIONS ============ */
+/* ============ INTERACTIVE CARDS & BUTTONS ============ */
 .tactile-btn {
-  transition: transform 140ms var(--ease-ui), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  transition: transform 140ms var(--ease-ui), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .tactile-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-/* ============ CARD HOVER ============ */
 @media (hover: hover) and (pointer: fine) {
   .project-card {
-    transition: box-shadow 300ms ease, transform 300ms var(--ease-ui);
+    transition: border-color 220ms ease, transform 240ms var(--ease-ui);
   }
 
   .project-card:hover {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
   }
 
   .project-card:hover .project-image {
-    transform: scale(1.03);
+    transform: scale(1.025);
   }
 }
 
-/* ============ PROJECT IMAGE TRANSITION ============ */
 .project-image {
-  transition: transform 500ms var(--ease-out);
-}
-
-/* Refined focus ring */
-*:focus-visible {
-  outline: 1.5px solid rgba(0, 0, 0, 0.2);
-  outline-offset: 2px;
+  transition: transform 450ms var(--ease-out);
 }

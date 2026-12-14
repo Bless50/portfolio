@@ -1,76 +1,75 @@
-// ============ EXPERIENCE — SIMPLE LIST ============
+// ============ EXPERIENCE, CERTIFICATIONS & EDUCATION CARD ============
 import React from "react";
-import { EXPERIENCES, EDUCATION_LIST } from "@/data/portfolioData";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import {
+  EXPERIENCES,
+  EDUCATION_LIST,
+  CERTIFICATIONS_LIST,
+} from "@/data/portfolioData";
 
 export function Experience() {
   return (
-    <section
+    <div
       id="experience"
-      className="mx-auto max-w-5xl px-5 py-20 sm:px-8"
+      className="scroll-mt-24 mt-8 rounded-2xl border border-border bg-card p-6 sm:p-7"
     >
-      {/* Section header */}
-      <ScrollReveal className="mb-12">
-        <h2
-          className="text-3xl tracking-[-0.03em] text-[#1a1a1a] sm:text-4xl"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Experience
-        </h2>
-      </ScrollReveal>
+      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+        Professional experience
+      </p>
 
-      {/* Experience items — simple rows */}
-      <div className="space-y-0">
-        {EXPERIENCES.map((exp, idx) => (
-          <ScrollReveal key={exp.period + exp.role} delayMs={(idx % 3) * 60}>
-            <div className="flex flex-col justify-between gap-1 border-t border-[#EAEAEA] py-6 sm:flex-row sm:items-baseline sm:gap-8">
-              <div className="flex-1">
-                <h3 className="text-[15px] font-medium text-[#1a1a1a]">
-                  {exp.role}
-                </h3>
-                <p className="mt-0.5 text-[13px] text-[#737373]">
-                  {exp.company} · {exp.location}
-                </p>
-              </div>
-              <span className="shrink-0 font-mono text-[12px] text-[#a3a3a3]">
-                {exp.period}
-              </span>
+      <div className="mt-5 divide-y divide-border">
+        {EXPERIENCES.map((exp) => (
+          <div key={exp.period + exp.role} className="py-4 first:pt-0 last:pb-0">
+            <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+              <h3 className="text-base font-semibold text-text">{exp.company}</h3>
+              <span className="font-mono text-xs text-muted">{exp.period}</span>
             </div>
-          </ScrollReveal>
+            <p className="mt-0.5 text-sm font-medium text-accent">
+              {exp.role} · {exp.location}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {exp.summary}
+            </p>
+          </div>
         ))}
       </div>
 
-      {/* Education — same clean style */}
-      <div className="mt-16">
-        <ScrollReveal className="mb-6">
-          <h3
-            className="text-2xl tracking-[-0.02em] text-[#1a1a1a]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Education
-          </h3>
-        </ScrollReveal>
+      {/* Certifications */}
+      <div className="mt-6 border-t border-border pt-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+          Certifications
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {CERTIFICATIONS_LIST.map((cert) => (
+            <li
+              key={cert}
+              className="rounded-lg border border-border bg-card-2 px-3 py-1.5 text-xs font-medium text-text"
+            >
+              {cert}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <div className="space-y-0">
-          {EDUCATION_LIST.map((edu, idx) => (
-            <ScrollReveal key={edu.degree} delayMs={idx * 60}>
-              <div className="flex flex-col justify-between gap-1 border-t border-[#EAEAEA] py-5 sm:flex-row sm:items-baseline sm:gap-8">
-                <div className="flex-1">
-                  <h4 className="text-[15px] font-medium text-[#1a1a1a]">
-                    {edu.degree}
-                  </h4>
-                  <p className="mt-0.5 text-[13px] text-[#737373]">
-                    {edu.institution}
-                  </p>
-                </div>
-                <span className="shrink-0 font-mono text-[12px] text-[#a3a3a3]">
-                  {edu.status}
-                </span>
+      {/* Education */}
+      <div className="mt-6 border-t border-border pt-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+          Education
+        </p>
+        <div className="mt-3 space-y-3">
+          {EDUCATION_LIST.map((edu) => (
+            <div
+              key={edu.degree}
+              className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
+            >
+              <div>
+                <p className="text-sm font-semibold text-text">{edu.degree}</p>
+                <p className="text-xs text-muted">{edu.institution}</p>
               </div>
-            </ScrollReveal>
+              <span className="font-mono text-xs text-muted">{edu.status}</span>
+            </div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

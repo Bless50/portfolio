@@ -1,6 +1,5 @@
 // ============ TYPES & INTERFACES ============
 
-// ============ PROJECT DETAIL DATA ============
 export interface CaseStudy {
   problem: string;
   solution: string;
@@ -19,15 +18,45 @@ export interface Project {
   year: string;
   thumbnail: string;
   tags: string[];
+  problemSummary: string;
+  howItWorks?: string[];
   liveUrl?: string;
   githubUrl?: string;
   // Developer track detail
   caseStudy?: CaseStudy;
-  // VA track detail
+  // CRM & Automation track detail
   projectBrief?: string;
   workflowHighlights?: string[];
+  outcome?: string;
   toolsUsed?: string[];
   videoUrl?: string;
+}
+
+// ============ HERO & WORKFLOW ============
+export interface PillarItem {
+  number: string;
+  title: string;
+  description: string;
+  iconName: "code" | "workflow" | "bot";
+}
+
+export interface WorkflowStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+// ============ SERVICES & PROCESS ============
+export interface ServiceItem {
+  title: string;
+  description: string;
+  iconName: "globe" | "layers" | "phone" | "link" | "repeat" | "shield";
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
 }
 
 // ============ EXPERIENCE & EDUCATION ============
@@ -36,6 +65,7 @@ export interface ExperienceItem {
   role: string;
   company: string;
   location: string;
+  summary: string;
 }
 
 export interface Education {
